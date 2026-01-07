@@ -20,28 +20,45 @@ public class SearchServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String bloodGroup = request.getParameter("bloodGroup");
+        String city = request.getParameter("city");
+
         List<Donor> donorList = new ArrayList<>();
 
-        if (bloodGroup != null && !bloodGroup.isEmpty()) {
-            try (Connection conn = DBConnection.getConnection()) {
-                String sql = "SELECT * FROM donors WHERE blood_group = ?";
-                PreparedStatement statement = conn.prepareStatement(sql);
-                statement.setString(1, bloodGroup);
-                ResultSet resultSet = statement.executeQuery();
+        try (Connection conn = DBConnection.getConnection()) {
+            StringBuilder sql = new StringBuilder("SELECT * FROM donors WHERE 1=1");
 
-                while (resultSet.next()) {
-                    Donor donor = new Donor();
-                    donor.setId(resultSet.getInt("id"));
-                    donor.setFullName(resultSet.getString("full_name"));
-                    donor.setEmail(resultSet.getString("email"));
-                    donor.setPhone(resultSet.getString("phone"));
-                    donor.setBloodGroup(resultSet.getString("blood_group"));
-                    donor.setRegDate(resultSet.getTimestamp("reg_date"));
-                    donorList.add(donor);
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
+            if (bloodGroup != null && !bloodGroup.isEmpty()) {
+                sql.append(" AND blood_group = ?");
             }
+            if (city != null && !city.isEmpty()) {
+                sql.append(" AND city LIKE ?");
+            }
+
+            PreparedStatement statement = conn.prepareStatement(sql.toString());
+
+            int paramIndex = 1;
+            if (bloodGroup != null && !bloodGroup.isEmpty()) {
+                statement.setString(paramIndex++, bloodGroup);
+            }
+            if (city != null && !city.isEmpty()) {
+                statement.setString(paramIndex++, "%" + city + "%");
+            }
+
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                Donor donor = new Donor();
+                donor.setId(resultSet.getInt("id"));
+                donor.setFullName(resultSet.getString("full_name"));
+                donor.setEmail(resultSet.getString("email"));
+                donor.setPhone(resultSet.getString("phone"));
+                donor.setCity(resultSet.getString("city"));
+                donor.setBloodGroup(resultSet.getString("blood_group"));
+                donor.setRegDate(resultSet.getTimestamp("reg_date"));
+                donorList.add(donor);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
 
         request.setAttribute("donorList", donorList);

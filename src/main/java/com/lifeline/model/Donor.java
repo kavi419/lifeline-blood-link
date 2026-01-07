@@ -7,6 +7,7 @@ public class Donor {
     private String fullName;
     private String email;
     private String phone;
+    private String city;
     private String bloodGroup;
     private Timestamp regDate;
 
@@ -14,10 +15,11 @@ public class Donor {
     public Donor() {
     }
 
-    public Donor(String fullName, String email, String phone, String bloodGroup) {
+    public Donor(String fullName, String email, String phone, String city, String bloodGroup) {
         this.fullName = fullName;
         this.email = email;
         this.phone = phone;
+        this.city = city;
         this.bloodGroup = bloodGroup;
     }
 
@@ -52,6 +54,14 @@ public class Donor {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
     }
 
     public String getBloodGroup() {

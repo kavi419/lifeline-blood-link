@@ -18,15 +18,17 @@ public class RegisterServlet extends HttpServlet {
         String fullName = request.getParameter("fullName");
         String email = request.getParameter("email");
         String phone = request.getParameter("phone");
+        String city = request.getParameter("city");
         String bloodGroup = request.getParameter("bloodGroup");
 
         try (Connection conn = DBConnection.getConnection()) {
-            String sql = "INSERT INTO donors (full_name, email, phone, blood_group) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO donors (full_name, email, phone, city, blood_group) VALUES (?, ?, ?, ?, ?)";
             PreparedStatement statement = conn.prepareStatement(sql);
             statement.setString(1, fullName);
             statement.setString(2, email);
             statement.setString(3, phone);
-            statement.setString(4, bloodGroup);
+            statement.setString(4, city);
+            statement.setString(5, bloodGroup);
 
             int rowsInserted = statement.executeUpdate();
             if (rowsInserted > 0) {

@@ -6,125 +6,58 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Admin Login - LifeLine Blood Link</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <style>
-            :root {
-                --primary-red: #E63946;
-                --secondary-white: #F1FAEE;
-                --accent-blue: #457B9D;
-                --dark-text: #1D3557;
-            }
-
             body {
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                margin: 0;
-                padding: 0;
-                background-color: var(--secondary-white);
-                color: var(--dark-text);
+                background-color: #F1FAEE;
                 display: flex;
-                justify-content: center;
                 align-items: center;
+                justify-content: center;
                 height: 100vh;
             }
 
-            .login-container {
+            .login-card {
                 background: white;
                 padding: 2.5rem;
                 border-radius: 12px;
                 box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
                 width: 100%;
                 max-width: 400px;
-                text-align: center;
             }
 
-            h2 {
-                color: var(--primary-red);
-                margin-bottom: 2rem;
-            }
-
-            .form-group {
-                margin-bottom: 1.5rem;
-                text-align: left;
-            }
-
-            label {
-                display: block;
-                margin-bottom: 0.5rem;
-                font-weight: 600;
-            }
-
-            input {
-                width: 100%;
-                padding: 0.75rem;
-                border: 2px solid #ddd;
-                border-radius: 8px;
-                font-size: 1rem;
-                box-sizing: border-box;
-                /* Ensure padding doesn't affect width */
-            }
-
-            button {
-                width: 100%;
-                padding: 1rem;
-                background-color: var(--primary-red);
-                color: white;
-                border: none;
-                border-radius: 8px;
-                font-size: 1.2rem;
-                font-weight: 700;
-                cursor: pointer;
-                transition: background-color 0.3s ease;
-            }
-
-            button:hover {
-                background-color: #c92a37;
-            }
-
-            .error {
-                color: #d32f2f;
-                background-color: #ffcdd2;
-                padding: 0.75rem;
-                border-radius: 4px;
-                margin-bottom: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .home-link {
-                display: block;
-                margin-top: 1.5rem;
-                color: var(--accent-blue);
-                text-decoration: none;
-            }
-
-            .home-link:hover {
-                text-decoration: underline;
+            .btn-primary {
+                background-color: #E63946;
+                border-color: #E63946;
             }
         </style>
     </head>
 
     <body>
 
-        <div class="login-container">
-            <h2>Admin Login</h2>
+        <div class="login-card">
+            <h3 class="text-center text-danger mb-4">Admin Login</h3>
 
             <% if(request.getAttribute("message") !=null) { %>
-                <div class="error">
+                <div class="alert alert-danger p-2 text-center">
                     <%= request.getAttribute("message") %>
                 </div>
                 <% } %>
 
                     <form action="login" method="post">
-                        <div class="form-group">
-                            <label for="username">Username</label>
-                            <input type="text" id="username" name="username" required>
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-bold">Username</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
                         </div>
-                        <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" id="password" name="password" required>
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-bold">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
                         </div>
-                        <button type="submit">Login</button>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">Login</button>
                     </form>
 
-                    <a href="index.jsp" class="home-link">Back to Home</a>
+                    <div class="text-center mt-3">
+                        <a href="index.jsp" class="text-decoration-none text-secondary">Back to Home</a>
+                    </div>
         </div>
 
     </body>

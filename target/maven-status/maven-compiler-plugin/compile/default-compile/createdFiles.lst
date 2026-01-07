@@ -1,4 +1,10 @@
 com\lifeline\servlet\RegisterServlet.class
+com\lifeline\servlet\DeleteDonorServlet.class
+com\lifeline\servlet\NotificationServlet.class
+com\lifeline\servlet\LoginServlet.class
 com\lifeline\util\DBConnection.class
 com\lifeline\servlet\SearchServlet.class
+com\lifeline\util\EmailUtility.class
 com\lifeline\model\Donor.class
+com\lifeline\servlet\AdminDashboardServlet.class
+com\lifeline\util\EmailUtility$1.class

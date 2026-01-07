@@ -7,7 +7,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -38,6 +40,7 @@ public class AdminDashboardServlet extends HttpServlet {
                 donor.setFullName(resultSet.getString("full_name"));
                 donor.setEmail(resultSet.getString("email"));
                 donor.setPhone(resultSet.getString("phone"));
+                donor.setCity(resultSet.getString("city"));
                 donor.setBloodGroup(resultSet.getString("blood_group"));
                 donor.setRegDate(resultSet.getTimestamp("reg_date"));
                 donorList.add(donor);
@@ -45,6 +48,21 @@ public class AdminDashboardServlet extends HttpServlet {
         } catch (Exception e) {
             e.printStackTrace();
         }
+
+        Map<String, Integer> bloodGroupStats = new HashMap<>();
+        try (Connection conn = DBConnection.getConnection()) {
+            String sql = "SELECT blood_group, COUNT(*) as count FROM donors GROUP BY blood_group";
+            PreparedStatement statement = conn.prepareStatement(sql);
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                bloodGroupStats.put(resultSet.getString("blood_group"), resultSet.getInt("count"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        request.setAttribute("bloodGroupStats", bloodGroupStats);
 
         request.setAttribute("donorList", donorList);
         request.getRequestDispatcher("/admin_dashboard.jsp").forward(request, response);

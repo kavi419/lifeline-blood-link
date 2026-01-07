@@ -1,178 +1,181 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
     <%@ page import="java.util.List" %>
-        <%@ page import="com.lifeline.model.Donor" %>
-            <% if (session==null || session.getAttribute("admin")==null) { response.sendRedirect("login.jsp"); return; }
-                %>
-                <!DOCTYPE html>
-                <html lang="en">
+        <%@ page import="java.util.Map" %>
+            <%@ page import="com.lifeline.model.Donor" %>
+                <% if (session==null || session.getAttribute("admin")==null) { response.sendRedirect("login.jsp");
+                    return; } %>
+                    <!DOCTYPE html>
+                    <html lang="en">
 
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Admin Dashboard - LifeLine Blood Link</title>
-                    <style>
-                        :root {
-                            --primary-red: #E63946;
-                            --secondary-white: #F1FAEE;
-                            --accent-blue: #457B9D;
-                            --dark-text: #1D3557;
-                        }
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>Admin Dashboard - LifeLine Blood Link</title>
+                        <!-- Bootstrap 5 CSS -->
+                        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+                            rel="stylesheet">
+                        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+                        <style>
+                            :root {
+                                --primary-red: #E63946;
+                            }
 
-                        body {
-                            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                            margin: 0;
-                            padding: 0;
-                            background-color: var(--secondary-white);
-                            color: var(--dark-text);
-                        }
+                            body {
+                                background-color: #F1FAEE;
+                                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                            }
 
-                        header {
-                            background-color: var(--primary-red);
-                            color: white;
-                            padding: 1rem 0;
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: center;
-                            padding: 1rem 2rem;
-                            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                        }
+                            .navbar {
+                                background-color: var(--primary-red);
+                            }
 
-                        header h1 {
-                            margin: 0;
-                            font-size: 1.5rem;
-                        }
+                            .navbar-brand {
+                                color: white !important;
+                                font-weight: 700;
+                            }
 
-                        .logout-btn {
-                            color: white;
-                            text-decoration: none;
-                            border: 1px solid white;
-                            padding: 0.5rem 1rem;
-                            border-radius: 4px;
-                            font-weight: 600;
-                            transition: background 0.3s;
-                        }
+                            .card {
+                                border: none;
+                                border-radius: 12px;
+                                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+                                margin-bottom: 2rem;
+                            }
 
-                        .logout-btn:hover {
-                            background: white;
-                            color: var(--primary-red);
-                        }
+                            .table thead {
+                                background-color: #f8f9fa;
+                            }
 
-                        .container {
-                            max-width: 1200px;
-                            margin: 2rem auto;
-                            padding: 0 1rem;
-                        }
+                            .chart-container {
+                                position: relative;
+                                height: 300px;
+                                width: 100%;
+                                max-width: 500px;
+                                margin: 0 auto;
+                            }
+                        </style>
+                    </head>
 
-                        .dashboard-card {
-                            background: white;
-                            padding: 2rem;
-                            border-radius: 12px;
-                            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
-                        }
+                    <body>
 
-                        h2 {
-                            border-bottom: 2px solid #eee;
-                            padding-bottom: 0.5rem;
-                            margin-top: 0;
-                        }
+                        <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+                            <div class="container-fluid px-4">
+                                <a class="navbar-brand" href="#">Admin Dashboard</a>
+                                <div class="d-flex">
+                                    <a href="../index.jsp" class="btn btn-outline-light btn-sm">Logout</a>
+                                </div>
+                            </div>
+                        </nav>
 
-                        table {
-                            width: 100%;
-                            border-collapse: collapse;
-                            margin-top: 1.5rem;
-                        }
+                        <div class="container">
+                            <!-- Chart Section -->
+                            <div class="card p-4">
+                                <h4 class="card-title text-center text-secondary mb-4">Donor Distribution</h4>
+                                <div class="chart-container">
+                                    <canvas id="bloodChart"></canvas>
+                                </div>
+                            </div>
 
-                        th,
-                        td {
-                            text-align: left;
-                            padding: 1rem;
-                            border-bottom: 1px solid #eee;
-                        }
-
-                        th {
-                            background-color: #f8f9fa;
-                            color: var(--dark-text);
-                            font-weight: 700;
-                        }
-
-                        tr:hover {
-                            background-color: #f1f1f1;
-                        }
-
-                        .delete-btn {
-                            background-color: #d32f2f;
-                            color: white;
-                            padding: 0.5rem 1rem;
-                            text-decoration: none;
-                            border-radius: 4px;
-                            font-size: 0.9rem;
-                            font-weight: 600;
-                        }
-
-                        .delete-btn:hover {
-                            background-color: #b71c1c;
-                        }
-                    </style>
-                </head>
-
-                <body>
-
-                    <header>
-                        <h1>Admin Dashboard</h1>
-                        <a href="../index.jsp" class="logout-btn">Logout</a>
-                    </header>
-
-                    <div class="container">
-                        <div class="dashboard-card">
-                            <h2>Registered Donors</h2>
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Full Name</th>
-                                        <th>Email</th>
-                                        <th>Phone</th>
-                                        <th>Blood Group</th>
-                                        <th>Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <% List<Donor> donorList = (List<Donor>) request.getAttribute("donorList");
-                                            if (donorList != null && !donorList.isEmpty()) {
-                                            for (Donor donor : donorList) {
-                                            %>
+                            <!-- Table Section -->
+                            <div class="card p-4">
+                                <h4 class="card-title mb-3">Registered Donors</h4>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead>
                                             <tr>
-                                                <td>
-                                                    <%= donor.getId() %>
-                                                </td>
-                                                <td>
-                                                    <%= donor.getFullName() %>
-                                                </td>
-                                                <td>
-                                                    <%= donor.getEmail() %>
-                                                </td>
-                                                <td>
-                                                    <%= donor.getPhone() %>
-                                                </td>
-                                                <td>
-                                                    <%= donor.getBloodGroup() %>
-                                                </td>
-                                                <td>
-                                                    <a href="delete?id=<%= donor.getId() %>" class="delete-btn"
-                                                        onclick="return confirm('Are you sure you want to delete this donor?');">Delete</a>
-                                                </td>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>City</th>
+                                                <th>Email</th>
+                                                <th>Phone</th>
+                                                <th>Group</th>
+                                                <th>Action</th>
                                             </tr>
-                                            <% } } else { %>
-                                                <tr>
-                                                    <td colspan="6" style="text-align: center;">No donors registered
-                                                        yet.</td>
-                                                </tr>
-                                                <% } %>
-                                </tbody>
-                            </table>
+                                        </thead>
+                                        <tbody>
+                                            <% List<Donor> donorList = (List<Donor>) request.getAttribute("donorList");
+                                                    if (donorList != null && !donorList.isEmpty()) {
+                                                    for (Donor donor : donorList) {
+                                                    %>
+                                                    <tr>
+                                                        <td>
+                                                            <%= donor.getId() %>
+                                                        </td>
+                                                        <td>
+                                                            <%= donor.getFullName() %>
+                                                        </td>
+                                                        <td>
+                                                            <%= donor.getCity() !=null ? donor.getCity() : "-" %>
+                                                        </td>
+                                                        <td>
+                                                            <%= donor.getEmail() %>
+                                                        </td>
+                                                        <td>
+                                                            <%= donor.getPhone() %>
+                                                        </td>
+                                                        <td><span class="badge bg-secondary">
+                                                                <%= donor.getBloodGroup() %>
+                                                            </span></td>
+                                                        <td>
+                                                            <a href="delete?id=<%= donor.getId() %>"
+                                                                class="btn btn-sm btn-danger"
+                                                                onclick="return confirm('Delete this donor?');">Delete</a>
+                                                        </td>
+                                                    </tr>
+                                                    <% } } else { %>
+                                                        <tr>
+                                                            <td colspan="7" class="text-center text-muted py-4">No
+                                                                donors registered yet.</td>
+                                                        </tr>
+                                                        <% } %>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                </body>
+                        <% Map<String, Integer> stats = (Map<String, Integer>) request.getAttribute("bloodGroupStats");
+                                String labels = "";
+                                String data = "";
+                                if (stats != null) {
+                                for (Map.Entry<String, Integer> entry : stats.entrySet()) {
+                                    labels += "'" + entry.getKey() + "',";
+                                    data += entry.getValue() + ",";
+                                    }
+                                    }
+                                    %>
 
-                </html>
+                                    <script>
+                                        const ctx = document.getElementById('bloodChart').getContext('2d');
+
+                                        // Injected Data
+                                        const chartLabels = [<%= labels %>];
+                                        const chartData = [<%= data %>];
+
+                                        new Chart(ctx, {
+                                            type: 'doughnut',
+                                            data: {
+                                                labels: chartLabels,
+                                                datasets: [{
+                                                    data: chartData,
+                                                    backgroundColor: [
+                                                        '#E63946', '#457B9D', '#1D3557', '#A8DADC',
+                                                        '#F4A261', '#2A9D8F', '#E9C46A', '#264653'
+                                                    ],
+                                                    borderWidth: 0
+                                                }]
+                                            },
+                                            options: {
+                                                responsive: true,
+                                                maintainAspectRatio: false,
+                                                plugins: {
+                                                    legend: { position: 'right' }
+                                                }
+                                            }
+                                        });
+                                    </script>
+
+                                    <script
+                                        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+                    </body>
+
+                    </html>
