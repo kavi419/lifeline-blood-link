@@ -32,7 +32,7 @@ public class RegisterServlet extends HttpServlet {
 
             int rowsInserted = statement.executeUpdate();
             if (rowsInserted > 0) {
-                request.setAttribute("message", "Registration successful! Thank you for being a hero.");
+                request.setAttribute("message", "Welcome back, " + fullName + "! Your registration was successful.");
             } else {
                 request.setAttribute("message", "Registration failed. Please try again.");
             }
@@ -41,6 +41,6 @@ public class RegisterServlet extends HttpServlet {
             request.setAttribute("message", "Error: " + e.getMessage());
         }
 
-        request.getRequestDispatcher("index.jsp").forward(request, response);
+        request.getRequestDispatcher("home.jsp").forward(request, response);
     }
 }
