@@ -1,1 +1,0 @@
-ALTER TABLE donors ADD COLUMN city VARCHAR(100) AFTER phone;

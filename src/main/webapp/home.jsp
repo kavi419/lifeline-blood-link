@@ -25,13 +25,13 @@
             }
 
             [data-theme="dark"] {
-                --primary-red: #FF6B7A;
-                --secondary-blue: #A8DADC;
-                --light-bg: #1a1a2e;
-                --text-dark: #E8E8E8;
+                --primary-red: #E63946;
+                --secondary-blue: #38bdf8;
+                --light-bg: #121212;
+                --text-dark: #E0E0E0;
                 --text-light: #B0B0B0;
-                --card-bg: #16213e;
-                --navbar-bg: rgba(22, 33, 62, 0.95);
+                --card-bg: #1E1E2F;
+                --navbar-bg: rgba(26, 26, 46, 0.95);
             }
 
             body {
@@ -272,7 +272,14 @@
             }
 
             [data-theme="dark"] footer {
-                background-color: #0f1419;
+                background-color: #121212;
+            }
+
+            [data-theme="dark"] .form-control,
+            [data-theme="dark"] .form-select {
+                background-color: #2C2C3E;
+                color: #ffffff;
+                border-color: #333;
             }
         </style>
     </head>
